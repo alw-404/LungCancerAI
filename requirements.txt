@@ -1,0 +1,9 @@
+numpy
+pickle-mixin
+streamlit
+pandas
+scikit-learn
+streamlit-option-menu
+tensorflow
+seaborn
+pyparsing
