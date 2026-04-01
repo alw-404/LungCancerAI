@@ -4,6 +4,6 @@ streamlit
 pandas
 scikit-learn
 streamlit-option-menu
-tensorflow
+tensorflow==2.12.0
 seaborn
 pyparsing
