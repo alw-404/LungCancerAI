@@ -1,4 +1,3 @@
-
 import pickle
 import streamlit as st
 import numpy as np
@@ -9,6 +8,7 @@ import seaborn as sns
 from PIL import Image 
 import tensorflow
 from tensorflow.keras.models import load_model
+from tensorflow.keras.layers import DepthwiseConv2D
 import tensorflow as tf
 from tempfile import NamedTemporaryFile
 from tensorflow.keras.preprocessing import image 
@@ -386,11 +386,16 @@ if (selection == 'Lung Cancer Prediction'):
    
 
 if (selection == 'CNN Based disease Prediction'):
-  @st.cache(allow_output_mutation=True)
+  class FixedDepthwiseConv2D(DepthwiseConv2D):
+    def __init__(self, *args, **kwargs):
+        kwargs.pop('groups', None)
+        super().__init__(*args, **kwargs)
+  
+  @st.cache_resource
 
   def loading_model():
     fp = "models/keras_model.h5"
-    model_loader = load_model(fp)
+    model_loader = load_model(fp, custom_objects={'DepthwiseConv2D': FixedDepthwiseConv2D})
     return model_loader
 
   cnn = loading_model()
@@ -442,8 +447,8 @@ if (selection == 'CNN Based disease Prediction'):
 
     
     
-    image = Image.open(temp)
-    st.image(image,use_column_width=True)
+    pil_image = Image.open(temp)
+    st.image(pil_image,use_column_width=True)
             
               
 
@@ -454,6 +459,4 @@ hide_st_style = """
             header {visibility: hidden;}
             </style>
             """
-st.markdown(hide_st_style, unsafe_allow_html=True)  
-
-    
+st.markdown(hide_st_style, unsafe_allow_html=True)
